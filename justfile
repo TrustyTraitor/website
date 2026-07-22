@@ -1,14 +1,19 @@
 build_dir := "./build/"
 src := "./"
 
-clean:
-    rm -r {{ build_dir }}
+watch:
+    go tool templ generate -watch -cmd "just build run"
+
+build:
+    go build -o {{ build_dir }} {{ src }}
+    mkdir ./build/static || true
+    cp -rl ./web/static/* ./build/static/
 
 templ:
     go tool templ generate
 
-build: templ
-    go build -o {{ build_dir }} {{ src }}
+clean:
+    rm -r {{ build_dir }} || true
 
 run:
     ./build/website

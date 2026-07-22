@@ -1,0 +1,16 @@
+package templates
+
+type NavItem struct {
+	Name string
+	Path string
+}
+
+templ Navbar(links []NavItem) {
+	<nav>
+		<ul>
+			for _, link := range links {
+				<li><a href={ link.Path }>{ link.Name }</a></li>
+			}
+		</ul>
+	</nav>
+}

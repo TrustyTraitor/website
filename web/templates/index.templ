@@ -1,17 +1,25 @@
 package templates
 
-templ Index() {
+// TODO: Doing context like this is probably suboptimal. But its fine for now
+// (the navbar how it uses context)
+templ Index(title string, content templ.Component) {
 	<!DOCTYPE html>
 	<html lang="en">
 		<head>
 			<meta charset="UTF-8"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-			<title>Michael Gain</title>
+			<title>{ title }</title>
 			<!--HTMX import-->
 			<script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.10/dist/htmx.min.js" integrity="sha384-H5SrcfygHmAuTDZphMHqBJLc3FhssKjG7w/CeCpFReSfwBWDTKpkzPP8c+cLsK+V" crossorigin="anonymous"></script>
+			<link rel="stylesheet" href="/static/styles/styles.css"/>
 		</head>
 		<body>
-			<p>Hello World!</p>
+			<!--
+      -->
+			@Navbar(ctx.Value("Links").([]NavItem))
+			<div id="app">
+				@content
+			</div>
 		</body>
 	</html>
 }

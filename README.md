@@ -2,6 +2,9 @@
 ##### Very creative name I know!
 
 
+---
+
+
 ### FAQ
 **Why HTMX and Go?**
 
